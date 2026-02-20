@@ -42,3 +42,48 @@
 
 A fully functional Niagara effect built from a completely empty starting point.  
 This project establishes a clear mental model for how emitters, systems, renderers, and modules interact, forming a strong foundation for working with templates, marketplace assets, and more advanced Niagara effects.
+
+--- 
+
+# Project 2 – Projectile Kill Cam
+
+## 🖼️ Preview
+
+![Projectile Kill Cam](Media/2.gif)
+
+## 🧱 Features
+
+**Camera Switching Logic**
+
+- Set View Target with Blend used to switch from player camera to projectile  
+- Get Player Controller (Index 0) connected as Target  
+- Spawned projectile reference used as New View Target  
+- Blend Time set to 0.3 for responsive transition  
+- Blend Function set to VTBlend Ease In Out  
+- Blend Exp set to 2.0 for balanced easing  
+- Lock Outgoing disabled for smooth camera motion  
+
+**Projectile Camera Setup**
+
+- Spring Arm added as child of Sphere component  
+- Camera attached to Spring Arm  
+- Target Arm Length set to 150  
+- Socket Offset Z set to 45  
+- Camera positioned slightly behind and above projectile for cinematic tracking  
+
+**Execution Flow**
+
+- SpawnActor BP_FirstPersonProjectile  
+- Set View Target with Blend  
+- Play Sound at Location  
+- Clean Blueprint chain to maintain predictable camera transitions  
+
+**Return on Impact**
+
+- Projectile impact triggers view transition back to First Person character  
+- Smooth blend restores original player camera  
+- System supports rapid fire but can be expanded to prevent overlapping transitions  
+
+## 🚀 Result
+
+A clean projectile kill cam system that dynamically follows the fired projectile mid-flight and blends back to the player on impact, creating a cinematic and responsive shooting experience fully built in Blueprints.
