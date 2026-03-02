@@ -86,4 +86,58 @@ This project establishes a clear mental model for how emitters, systems, rendere
 
 ## 🚀 Result
 
-A clean projectile kill cam system that dynamically follows the fired projectile mid-flight and blends back to the player on impact, creating a cinematic and responsive shooting experience fully built in Blueprints.
+A clean projectile kill cam system that dynamically follows the fired projectile mid-flight and blends back to the player on impact, creating a cinematic and responsive shooting experience fully built in Blueprints. 
+
+# Chaos Vehicle Steering Wheel Animation
+
+## 🖼️ Preview
+
+![Steering Wheel Animation](Media/3.gif)
+
+## 🧱 Features
+
+**Asset Setup**
+
+- Vehicle Variety Pack Vol. 2 imported from Fab
+- SUV Chaos vehicle selected for modification
+- Clean development level created for isolated testing
+- Chaos Vehicles plugin verified and active
+
+**Enhanced Input Configuration**
+
+- SUV Blueprint refactored to use Enhanced Input system
+- Steering axis mapped through MoveRight input action
+- Steering value promoted to `SteeringInputRaw`
+- Steering input routed to both vehicle physics and animation logic
+
+**Interior Camera Setup**
+
+- Spring Arm repositioned for driver seat perspective  
+  - Location X: 0  
+  - Location Y: -30  
+  - Location Z: 130  
+  - Target Arm Length: 5  
+- First-person view configured for clear steering wheel visibility
+
+**Animation Blueprint Integration**
+
+- Vehicle reference cached using `Try Get Pawn Owner`
+- Cast stored as `SUV_Ref`
+- Validated Get used during animation updates
+- `SteeringInputRaw` read each frame and stored locally in Anim Blueprint
+
+**Steering Wheel Bone Animation**
+
+- `Transform (Modify) Bone` node added in Anim Graph
+- Steering wheel bone selected for rotation
+- Rotation Mode set to **Add to Existing**
+- Rotation Space set to **Bone Space**
+- Steering input multiplied to control rotation intensity
+- Rotation applied on Yaw axis
+- Node executed after Wheel Controller for proper pose order
+
+---
+
+## 🚀 Result
+
+The steering wheel rotates smoothly and responsively based on Chaos Vehicle steering input, creating a clean and production-ready interior animation system driven entirely by gameplay input.
